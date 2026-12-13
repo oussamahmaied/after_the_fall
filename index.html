@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ما بعد السقوط - After The Fall</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ما بعد <span>السقوط</span></h1>
+  <p>After The Fall • فوج قليبية • الجوالة شايخة!! • مخيم الجبل - 3 ليالي</p>
+  <div id="authBar">
+    <button id="loginBtn">دخول القائد 🔐</button>
+    <button id="logoutBtn" style="display:none">خروج</button>
+    <span id="adminBadge" style="display:none">✅ أنت القائد</span>
+  </div>
+</header>
+
+<main>
+  <!-- SCOREBOARD - Everyone sees this -->
+  <section class="scoreboard">
+    <h2>لوحة النتائج - Live</h2>
+    <div class="teams">
+      <div class="team-card survivors">
+        <h3>الناجون - Survivors</h3>
+        <p>القوة تصنع البقاء</p>
+        <div class="score" id="score-survivors">50</div>
+        <div class="bar"><div id="bar-survivors"></div></div>
+      </div>
+      <div class="team-card settlers">
+        <h3>المستوطنون - Settlers</h3>
+        <p>النظام يبني الحضارة</p>
+        <div class="score" id="score-settlers">50</div>
+        <div class="bar"><div id="bar-settlers"></div></div>
+      </div>
+    </div>
+    <p id="leaderText"></p>
+  </section>
+
+  <!-- ADMIN ONLY - Hidden until login -->
+  <section id="adminPanel" style="display:none">
+    <h2>🔐 فضاء القائد - إضافة النقاط</h2>
+    <form id="addForm">
+      <label>الفريق</label>
+      <select id="teamSelect">
+        <option value="survivors">الناجون - Survivors</option>
+        <option value="settlers">المستوطنون - Settlers</option>
+      </select>
+      <label>اليوم</label>
+      <select id="daySelect">
+        <option>Day 0 - النادي</option><option>Day 1 - الوصول</option><option>Day 2 - اليوم الكبير</option><option>Day 3 - اللعبة الكبرى</option>
+      </select>
+      <label>المهمة</label>
+      <select id="missionSelect">
+        <option>تحدي النادي</option><option>مهمة الوصول</option><option>مهمة 1 - بناء</option><option>مهمة 2 - تحدي بدني</option><option>مهمة البونيس</option><option>اللعبة الكبرى</option><option>شراء من التاجر</option><option>تحدي إضافي</option><option>عقوبة</option>
+      </select>
+      <label>النقاط (مثال: 20 أو 10 أو -10 أو -60)</label>
+      <input type="number" id="pointsInput" value="20" required>
+      <div class="quick">
+        <button type="button" onclick="setPoints(20)">+20</button>
+        <button type="button" onclick="setPoints(10)">+10</button>
+        <button type="button" onclick="setPoints(-10)">-10</button>
+        <button type="button" onclick="setPoints(-60)">-60 شراء</button>
+      </div>
+      <label>ملاحظة</label>
+      <input type="text" id="noteInput" placeholder="مثال: كملو المهمة">
+      <button type="submit" class="primary">إضافة النقاط ✅</button>
+    </form>
+    <button id="resetBtn" class="danger">تصفير النقاط (بداية جديدة)</button>
+  </section>
+
+  <!-- LOG - Everyone sees -->
+  <section>
+    <h2>سجل النقاط</h2>
+    <div id="logList"></div>
+  </section>
+
+  <!-- DOSSIER -->
+  <section>
+    <h2>الدوسي - للجوالة</h2>
+    <details open><summary>الفكرة العامة</summary><p>العالم القديم طاح. زوز مجموعات نجاو. كل مجموعة تثبت أنها الأجدر ببناء العالم الجديد. الناجون = القوة + السرعة + التأقلم. المستوطنون = التنظيم + التخطيط + التعاون.</p></details>
+    <details><summary>اقتصاد المخيم - الأسعار</summary><p>خيمة 50 • زراعة 30 • معدات 25 • خريطة 40 • معلومة سرية 60 • إعادة لاعب 70 • امتياز 80. القاعدة: النقاط للكماليات فقط، الماء والماكلة والخيمة مضمونين للجميع.</p></details>
+    <details><summary>البرنامج</summary><p>Day 0: تحدي النادي (50 نقطة بداية) • Day 1: وصول + مهمة واحدة • Day 2: مهمتين + التاجر مرة واحدة 30 دقيقة • Day 3: اللعبة الكبرى 5 محطات 2h-2h30 • Day 4: رجوع</p></details>
+    <details><summary>القوانين</summary><p>1. السلامة أولا 2. الاحترام 3. لا غش -10 4. قرار القائد نهائي 5. ممنوع الجري في الجبل ليلا 6. الماء والماكلة والدواء مش جزء من اللعبة 7. نحافظو على الطبيعة</p></details>
+  </section>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" style="display:none">
+    <div class="modal">
+      <h3>دخول القائد</h3>
+      <input type="email" id="emailInput" placeholder="Email القائد">
+      <input type="password" id="passwordInput" placeholder="كلمة السر">
+      <button id="doLogin">دخول</button>
+      <button id="closeLogin">إلغاء</button>
+      <p id="loginError"></p>
+      <small>أول مرة: أنشئ الحساب من Firebase Console > Authentication > Add User</small>
+    </div>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

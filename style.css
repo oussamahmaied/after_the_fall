@@ -1,0 +1,49 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&family=Rubik:wght@400;700;900&display=swap');
+*{box-sizing:border-box}
+:root{--orange:#E65100;--orange2:#FF6D00;--gold:#FFB300;--dark:#111111;--card:#1E1E1E;--card2:#242424;--khaki:#C9B18C;--text:#F5F0E8}
+body{margin:0;font-family:'Cairo','Tajawal','Rubik',Arial,sans-serif;background:#111111;color:var(--text);direction:rtl;line-height:1.7}
+header{background:linear-gradient(180deg,#000 0%,#1A120B 60%,#111 100%);padding:28px 16px 22px;text-align:center;border-bottom:4px solid var(--orange);position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 200px at 50% -50px,rgba(255,109,0,.35),transparent 70%);pointer-events:none}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;position:relative}
+.rovers-logo{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:50%;padding:8px;border:4px solid var(--orange);box-shadow:0 8px 30px rgba(230,81,0,.5)}
+.rovers-logo.mirror{transform:scaleX(-1)}
+header h1{font-size:52px;margin:0;line-height:1.1;font-weight:900;letter-spacing:.5px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+header h1 span{color:var(--orange)}
+.club-name{font-weight:900;letter-spacing:.5px;color:#fff;font-size:18px;margin:8px 0 0}
+.top-line-1{font-weight:900;font-size:24px;color:var(--gold);margin:6px 0 0}
+.top-line-2{font-weight:700;font-size:18px;color:#fff;background:linear-gradient(90deg,#E65100,#FF6D00);display:inline-block;padding:6px 18px;border-radius:99px;margin:8px 0 0;box-shadow:0 4px 16px rgba(230,81,0,.4)}
+#authBar{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+button{padding:12px 20px;border-radius:12px;border:0;cursor:pointer;font-weight:800;font-family:inherit}
+#loginBtn{background:#fff;color:#111}
+#logoutBtn{background:#333;color:#fff}
+#adminBadge{background:#2E7D32;color:#fff;padding:10px 14px;border-radius:99px;font-weight:800}
+main{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+section{background:linear-gradient(180deg,#1E1E1E,#1A1A1A);padding:20px;border-radius:20px;margin-bottom:16px;border:1px solid #2E2E2E;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+section h2{font-size:24px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid #333}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.team-card{padding:20px;border-radius:18px;text-align:center;position:relative;overflow:hidden}
+.team-card::after{content:"";position:absolute;top:0;left:0;right:0;height:6px}
+.survivors{background:linear-gradient(180deg,#3D1A00,#241000);border:2px solid #E65100}
+.survivors::after{background:#E65100}
+.settlers{background:linear-gradient(180deg,#0D2A4A,#081A2E);border:2px solid #1565C0}
+.settlers::after{background:#1565C0}
+.team-card h3{font-size:22px;margin:0}
+.team-card p{color:#D8CFC0;margin:4px 0 12px}
+.score{font-family:'Rubik','Cairo',sans-serif;font-size:64px;font-weight:900;line-height:1}
+.bar{height:14px;background:#00000066;border-radius:99px;overflow:hidden;margin-top:12px;border:1px solid #ffffff22}
+.bar div{height:100%;background:linear-gradient(90deg,#FFB300,#E65100);width:50%;transition:width .6s}
+.settlers .bar div{background:linear-gradient(90deg,#64B5F6,#1565C0)}
+#leaderText{text-align:center;font-weight:900;font-size:18px;margin:12px 0 0}
+.primary{background:linear-gradient(90deg,#E65100,#FF6D00);color:#fff;width:100%;margin-top:10px;font-size:17px;box-shadow:0 6px 18px rgba(230,81,0,.4)}
+.danger{background:#B71C1C;color:#fff;margin-top:10px}
+input,select{width:100%;padding:14px;margin:6px 0 12px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;font-family:inherit;font-size:15px}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{background:#333;color:#fff}
+#loginModal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:99}
+.modal{background:#222;padding:22px;border-radius:18px;width:90%;max-width:420px;border:1px solid #444}
+.modal h3{margin-top:0}
+details{margin:10px 0;background:#111;padding:14px;border-radius:12px;border:1px solid #2A2A2A}
+details summary{font-weight:900;cursor:pointer;font-size:16px}
+details p{color:#D8CFC0}
+@media(max-width:640px){.teams{grid-template-columns:1fr} header h1{font-size:36px} .rovers-logo{width:74px;height:74px} .score{font-size:52px}}
